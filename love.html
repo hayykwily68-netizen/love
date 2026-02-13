@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaya ❤️ Hari</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4b7d, #ff9a9e);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+h1 { margin-top: 30px; }
+
+button {
+    background: white;
+    color: #ff4b7d;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 1em;
+    margin: 10px;
+    cursor: pointer;
+}
+
+.gallery img {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+.countdown {
+    font-size: 1.4em;
+    margin: 20px 0;
+}
+
+#popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: white;
+    color: #ff4b7d;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+    <div class="popup-box">
+        <h2>Jaya, will you be mine forever? 💘</h2>
+        <button onclick="startLove()">YES ❤️</button>
+        <button onclick="startLove()">Always 😍</button>
+    </div>
+</div>
+
+<h1>Jaya ❤️ Hari</h1>
+
+<h2>💍 Anniversary Countdown 💍</h2>
+<div class="countdown" id="anniversary"></div>
+
+<h2>📸 Our Memories 📸</h2>
+<div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+function startLove() {
+    document.getElementById("popup").style.display = "none";
+    music.play();
+    launchFireworks();
+}
+
+function updateAnniversary() {
+    const anniversary = new Date("April 9, 2026 00:00:00").getTime();
+    const now = new Date().getTime();
+    const diff = anniversary - now;
+
+    if (diff <= 0) {
+        document.getElementById("anniversary").innerHTML =
+            "🎉 Happy Anniversary My Love! 🎉";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("anniversary").innerHTML =
+        `❤️ ${days} days ${hours} hrs ${mins} mins to April 9 ❤️`;
+}
+
+setInterval(updateAnniversary, 1000);
+updateAnniversary();
+
+function launchFireworks() {
+    for (let i = 0; i < 100; i++) {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.style.background = 
+            `hsl(${Math.random()*360}, 100%, 50%)`;
+        firework.style.left = "50%";
+        firework.style.top = "50%";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const radius = Math.random() * 200 + 50;
+
+        firework.style.setProperty("--x",
+            Math.cos(angle) * radius + "px");
+        firework.style.setProperty("--y",
+            Math.sin(angle) * radius + "px");
+
+        document.body.appendChild(firework);
+
+        setTimeout(() => firework.remove(), 1000);
+    }
+}
+</script>
+
+</body>
+</html>
